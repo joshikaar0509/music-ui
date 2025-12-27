@@ -1,0 +1,149 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #264653, #0f2027);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Player Card */
+.player {
+    width: 340px;
+    padding: 30px;
+    border-radius: 30px;
+    background: #2f4858;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    color: white;
+    text-align: center;
+}
+
+/* Album */
+.album {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #111, #000);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.disc {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    border: 6px solid #1db954;
+}
+
+/* Text */
+.title {
+    font-size: 22px;
+    margin-bottom: 4px;
+}
+
+.artist {
+    font-size: 14px;
+    color: #cfd8dc;
+    margin-bottom: 20px;
+}
+
+/* Hide checkbox */
+#play {
+    display: none;
+}
+
+/* Progress Bar */
+.progress-box {
+    width: 100%;
+    height: 6px;
+    background: rgba(255,255,255,0.3);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #1db954;
+}
+
+/* Time */
+.time {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #e0e0e0;
+    margin: 8px 0 14px;
+}
+
+/* Controls Row */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Play Button */
+.play-btn {
+    width: 42px;
+    height: 42px;
+    cursor: pointer;
+    position: relative;
+}
+
+.play-btn::before {
+    content: "▶";
+    font-size: 22px;
+    color: black;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Pause state */
+#play:checked ~ .controls .play-btn::before {
+    content: "⏸";
+}
+
+/* Animations */
+#play:checked ~ .album .disc {
+    animation: spin 6s linear infinite;
+}
+
+#play:checked ~ .progress-box .progress {
+    animation: progress 12s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes progress {
+    from { width: 0%; }
+    to { width: 100%; }
+}
+
+/* Volume */
+.volume {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.volume input {
+    width: 100%;
+    height: 6px;
+    border-radius: 10px;
+    accent-color: #1db954;
+}
